@@ -61,6 +61,15 @@ export default function SignUpPage() {
             if (result.error) {
                 setError(result.error.message || "Sign up failed");
             } else {
+                // Store user data in localStorage for sidebar display
+                if (result.data?.user) {
+                    const userData = {
+                        name: result.data.user.name || data.name,
+                        email: result.data.user.email || data.email,
+                        image: result.data.user.image || ""
+                    };
+                    localStorage.setItem("user", JSON.stringify(userData));
+                }
                 router.push("/dashboard");
             }
         } catch (err) {

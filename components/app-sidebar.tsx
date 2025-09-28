@@ -19,12 +19,17 @@ import {
   IconSearch,
   IconSettings,
   IconUsers,
+  IconReceipt,
+  IconBuilding,
+  IconTrendingUp,
+  IconChartPie,
+  IconFileText,
 } from "@tabler/icons-react"
 
 import { NavDocuments } from "@/components/nav-documents"
 import { NavMain } from "@/components/nav-main"
 import { NavSecondary } from "@/components/nav-secondary"
-import { NavUser } from "@/components/nav-user"
+import { UserProvider } from "@/components/user-provider"
 import {
   Sidebar,
   SidebarContent,
@@ -39,74 +44,82 @@ const staticData = {
   navMain: [
     {
       title: "Dashboard",
-      url: "#",
+      url: "/dashboard",
       icon: IconDashboard,
     },
     {
-      title: "Lifecycle",
-      url: "#",
-      icon: IconListDetails,
+      title: "Transactions",
+      url: "/transactions",
+      icon: IconReceipt,
     },
     {
-      title: "Analytics",
-      url: "#",
-      icon: IconChartBar,
+      title: "Assets",
+      url: "/assets",
+      icon: IconBuilding,
     },
     {
-      title: "Projects",
-      url: "#",
-      icon: IconFolder,
+      title: "Investments",
+      url: "/investments",
+      icon: IconTrendingUp,
     },
     {
-      title: "Team",
-      url: "#",
-      icon: IconUsers,
+      title: "Reports",
+      url: "/reports",
+      icon: IconChartPie,
     },
   ],
   navClouds: [
     {
-      title: "Capture",
-      icon: IconCamera,
+      title: "Categories",
+      icon: IconListDetails,
       isActive: true,
-      url: "#",
+      url: "/categories",
       items: [
         {
-          title: "Active Proposals",
-          url: "#",
+          title: "Income Categories",
+          url: "/categories?type=income",
         },
         {
-          title: "Archived",
-          url: "#",
+          title: "Expense Categories",
+          url: "/categories?type=expense",
+        },
+        {
+          title: "Asset Categories",
+          url: "/categories?type=asset",
+        },
+        {
+          title: "Investment Categories",
+          url: "/categories?type=investment",
         },
       ],
     },
     {
-      title: "Proposal",
+      title: "Vendors",
+      icon: IconUsers,
+      url: "/vendors",
+      items: [
+        {
+          title: "All Vendors",
+          url: "/vendors",
+        },
+        {
+          title: "Add Vendor",
+          url: "/vendors/new",
+        },
+      ],
+    },
+    {
+      title: "Customers",
       icon: IconFileDescription,
-      url: "#",
+      url: "/customers",
       items: [
         {
-          title: "Active Proposals",
-          url: "#",
+          title: "All Customers",
+          url: "/customers",
         },
         {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Prompts",
-      icon: IconFileAi,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
+          title: "Add Customer",
+          url: "/customers/new",
         },
       ],
     },
@@ -130,19 +143,19 @@ const staticData = {
   ],
   documents: [
     {
-      name: "Data Library",
-      url: "#",
+      name: "Chart of Accounts",
+      url: "/accounts",
       icon: IconDatabase,
     },
     {
-      name: "Reports",
-      url: "#",
+      name: "Financial Reports",
+      url: "/reports",
       icon: IconReport,
     },
     {
-      name: "Word Assistant",
-      url: "#",
-      icon: IconFileWord,
+      name: "Audit Logs",
+      url: "/audit-logs",
+      icon: IconFileText,
     },
   ],
 }
@@ -183,7 +196,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavSecondary items={staticData.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={userData} />
+        <UserProvider />
       </SidebarFooter>
     </Sidebar>
   )

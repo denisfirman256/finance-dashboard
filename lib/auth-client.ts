@@ -7,7 +7,25 @@ export const authClient = createAuthClient({
 export const {
     signIn,
     signUp,
-    signOut,
     useSession,
     getSession,
 } = authClient;
+
+// Custom signOut function that clears localStorage
+export const signOut = async () => {
+    try {
+        // Clear user data from localStorage
+        localStorage.removeItem("user");
+        
+        // Call the original signOut from better-auth
+        await authClient.signOut();
+        
+        // Redirect to home page
+        window.location.href = "/";
+    } catch (error) {
+        console.error("Sign out error:", error);
+        // Even if there's an error, clear localStorage and redirect
+        localStorage.removeItem("user");
+        window.location.href = "/";
+    }
+};
